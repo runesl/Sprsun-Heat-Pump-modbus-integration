@@ -7,6 +7,7 @@ from homeassistant.config_entries import ConfigEntry
 
 from .const import DOMAIN
 from .coordinator import SprsunCoordinator
+from .legionella import SprsunLegionellaSwitch
 
 # modele
 from .models.CGK050V3L.switches import ENTITIES as SWITCHES_050
@@ -33,6 +34,8 @@ async def async_setup_entry(
         SprsunSwitchEntity(coordinator, client, entry.entry_id, model, definition)
         for definition in switches_def
     ]
+    if model.lower() == "cgk_050v3l":
+        entities.append(SprsunLegionellaSwitch(coordinator, entry.entry_id, model))
 
     async_add_entities(entities)
 
@@ -58,10 +61,14 @@ class SprsunSwitchEntity(SwitchEntity):
 
         self._verify = definition.get("verify")
 
-        self._attr_name = definition["name"]
+        if translation_key := definition.get("translation_key"):
+            self._attr_has_entity_name = True
+            self._attr_translation_key = translation_key
+        else:
+            self._attr_name = definition["name"]
         self._attr_unique_id = f"{DOMAIN}_{model}_switch_{self._register}"
 
-        slug = slugify(f"sprsun_{model}_{definition['name']}")
+        slug = slugify(f"sprsun_{model}_{definition.get('id', definition['name'])}")
         self.entity_id = f"switch.{slug}"
 
     async def async_added_to_hass(self):
@@ -91,7 +98,7 @@ class SprsunSwitchEntity(SwitchEntity):
             return bool(raw) == bool(state_on)          # ← NEW
 
         if itype == "coil":
-            raw = self.coordinator.data.get(1000 + addr)
+            raw = self.coordinator.data_coils.get(addr, False)
             return bool(raw) == bool(state_on)          # ← NEW
 
         if itype == "holding":

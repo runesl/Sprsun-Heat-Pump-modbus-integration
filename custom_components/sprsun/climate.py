@@ -110,6 +110,18 @@ class HeatPumpClimate(ClimateEntity):
         self._attr_max_temp = self._max_temp
         self._attr_target_temperature_step = self._step
 
+    @property
+    def available(self) -> bool:
+        enabled_coil = self._definition.get("enabled_coil")
+        return super().available and (
+            enabled_coil is None
+            or self.coordinator.data_coils.get(enabled_coil) is True
+        ) and (
+            "available_modes" not in self._definition
+            or self.coordinator.data.get(self._definition["mode_register"])
+            in self._definition["available_modes"]
+        )
+
     # ============================================================
     #  HVAC MODE – tylko odczyt z rejestru wg climates.py
     # ============================================================

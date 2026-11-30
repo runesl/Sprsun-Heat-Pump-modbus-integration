@@ -1,16 +1,131 @@
 ENTITIES = [
     {
-        "name": "Kompressorhastighed i nattilstand",
+        "name": "Oil recovery minimum request threshold",
+        "id": "oil_recovery_min_request_threshold",
+        "translation_key": "oil_recovery_min_request_threshold",
+        "register": 50,
+        "min": 0, "max": 1000, "step": 1, "scale": 0.1, "unit": "%",
+        "mode": "box", "require_ack": True, "icon": "mdi:oil",
+        "description": (
+            "The display's Min.req.thrs. setting for oil recovery. Register 50 "
+            "matches the displayed 35.0%; the mapping and writable range are "
+            "inferred. The input range is provisional.\n\n"
+            "Displayets Min.req.thrs.-indstilling for olieretur. Register 50 "
+            "matcher displayets 35,0 %; mappingen og det skrivbare område er "
+            "udledt. Inputintervallet er foreløbigt."
+        ),
+    },
+    {
+        "name": "Oil recovery speed threshold",
+        "id": "oil_recovery_speed_threshold",
+        "translation_key": "oil_recovery_speed_threshold",
+        "register": 51,
+        "min": 0, "max": 700, "step": 1, "scale": 0.1, "unit": "rps",
+        "mode": "box", "require_ack": True, "icon": "mdi:oil",
+        "description": (
+            "The display's Speed thrs. setting for oil recovery. Register 51 "
+            "matches 40.0 rps; the mapping and input range are inferred.\n\n"
+            "Displayets Speed thrs.-indstilling for olieretur. Register 51 "
+            "matcher 40,0 rps; mapping og inputinterval er udledt."
+        ),
+    },
+    {
+        "name": "Oil recovery activation delay",
+        "id": "oil_recovery_activation_delay",
+        "translation_key": "oil_recovery_activation_delay",
+        "register": 52,
+        "min": 0, "max": 999, "step": 1, "unit": "min",
+        "mode": "box", "require_ack": True, "icon": "mdi:timer-outline",
+        "description": (
+            "The display's Act.delay setting for oil recovery. Register 52 "
+            "matches 60 minutes; the mapping and input range are inferred.\n\n"
+            "Displayets Act.delay-indstilling for olieretur. Register 52 "
+            "matcher 60 minutter; mapping og inputinterval er udledt."
+        ),
+    },
+    {
+        "name": "Oil recovery forced speed",
+        "id": "oil_recovery_forced_speed",
+        "translation_key": "oil_recovery_forced_speed",
+        "register": 53,
+        "min": 0, "max": 700, "step": 1, "scale": 0.1, "unit": "rps",
+        "mode": "box", "require_ack": True, "icon": "mdi:oil",
+        "description": (
+            "The display's Speed force setting for oil recovery. Register 53 "
+            "matches 60.0 rps; the mapping and input range are inferred.\n\n"
+            "Displayets Speed force-indstilling for olieretur. Register 53 "
+            "matcher 60,0 rps; mapping og inputinterval er udledt."
+        ),
+    },
+    {
+        "name": "Oil recovery forced duration",
+        "id": "oil_recovery_forced_duration",
+        "translation_key": "oil_recovery_forced_duration",
+        "register": 54,
+        "min": 0, "max": 999, "step": 1, "unit": "min",
+        "mode": "box", "require_ack": True, "icon": "mdi:timer-outline",
+        "description": (
+            "The display's Force time setting for oil recovery. Register 54 "
+            "matches 3 minutes; the mapping and input range are inferred.\n\n"
+            "Displayets Force time-indstilling for olieretur. Register 54 "
+            "matcher 3 minutter; mapping og inputinterval er udledt."
+        ),
+    },
+    {
+        "name": "Oil recovery and defrost maximum speed",
+        "id": "oil_recovery_defrost_max_speed",
+        "translation_key": "oil_recovery_defrost_max_speed",
+        "register": 55,
+        "min": 0, "max": 700, "step": 1, "scale": 0.1, "unit": "rps",
+        "mode": "box", "require_ack": True, "icon": "mdi:oil",
+        "description": (
+            "The display's Oilrecover and defrost max speed setting. Register 55 "
+            "matches 65.0 rps in the same sequence as the other oil settings. "
+            "The mapping is inferred. The integration limits input to 70 rps.\n\n"
+            "Displayets Oilrecover and defrost max speed-indstilling. Register 55 "
+            "matcher 65,0 rps i samme rækkefølge som de øvrige olieindstillinger. "
+            "Mappingen er udledt. Integrationen begrænser input til 70 rps."
+        ),
+    },
+    *[
+        {
+            "name": name,
+            "id": key,
+            "translation_key": key,
+            "register": register,
+            "min": 0,
+            "max": maximum,
+            "step": 1,
+            "scale": scale,
+            "unit": unit,
+            "mode": "box",
+            "require_ack": True,
+            "icon": "mdi:valve",
+            "description": (
+                "EVI valve startup setting. The register changed consistently "
+                "with the display; input limits are provisional.\n\n"
+                "EVI-ventilens startindstilling. Registeret ændrede sig i takt "
+                "med displayet; inputgrænserne er foreløbige."
+            ),
+        }
+        for register, key, name, maximum, scale, unit in (
+            (343, "evi_startup_outlet_temperature", "EVI startup outlet temperature", 1000, 0.1, "°C"),
+            (344, "evi_startup_opening_1", "EVI startup opening 1", 100, 1, "%"),
+            (345, "evi_startup_opening_2", "EVI startup opening 2", 100, 1, "%"),
+        )
+    ],
+    {
+        "name": "Nattilstand. Kompressorhastighed",
         "register": 263,
         "min": 0,
-        "max": 800,
+        "max": 700,
         "step": 1,
         "scale": 0.1,
         "unit": "rps",
         "icon": "mdi:bag-personal",
     },
     {
-        "name": "Ventilatorhastighed i nattilstand",
+        "name": "Nattilstand. Ventilatorhastighed",
         "register": 264,
         "min": 0,
         "max": 10000,
@@ -18,60 +133,6 @@ ENTITIES = [
         "scale": 0.1,
         "unit": "rps",
         "icon": "mdi:fan",
-    },
-    {
-        "name": "Tidsfunktion år",
-        "register": 182,
-        "min": 0,
-        "max": 99,
-        "step": 1,
-        "unit": "y",
-        "icon": "mdi:timer-edit",
-    },
-    {
-        "name": "Tidsfunktion måned",
-        "register": 183,
-        "min": 0,
-        "max": 12,
-        "step": 1,
-        "unit": "m",
-        "icon": "mdi:timer-edit",
-    },
-    {
-        "name": "Tidsfunktion dag",
-        "register": 184,
-        "min": 0,
-        "max": 31,
-        "step": 1,
-        "unit": "d",
-        "icon": "mdi:timer-edit",
-    },
-    {
-        "name": "Tidsfunktion time",
-        "register": 185,
-        "min": 0,
-        "max": 23,
-        "step": 1,
-        "unit": "h",
-        "icon": "mdi:timer-edit",
-    },
-    {
-        "name": "Tidsfunktion minut",
-        "register": 186,
-        "min": 0,
-        "max": 59,
-        "step": 1,
-        "unit": "min",
-        "icon": "mdi:timer-edit",
-    },
-    {
-        "name": "Tidsfunktion dag tygodnia",
-        "register": 187,
-        "min": 0,
-        "max": 7,
-        "step": 1,
-        "unit": "d",
-        "icon": "mdi:timer-edit",
     },
     {
         "name": "Tidsfunktion mandag time start",
@@ -444,13 +505,39 @@ ENTITIES = [
         "icon": "mdi:timer-edit",
     },
     {
-        "name": "Ambient switch setpoint",
+        "name": "Ambient temp. cooling/heating switch temp.",
+        "id": "ambient_cooling_heating_switch_temp",
+        "translation_key": "ambient_cooling_heating_switch_temp",
         "register": 297,
-        "min": 10,
-        "max": 30,
+        "min": 100,
+        "max": 300,
         "step": 1,
+        "scale": 0.1,
         "unit": "°C",
         "icon": "mdi:timer-edit",
+    },
+    {
+        "name": "Ambient temp. cooling/heating switch offset",
+        "id": "ambient_cooling_heating_switch_offset",
+        "translation_key": "ambient_cooling_heating_switch_offset",
+        "register": 298,
+        "description": (
+            "Hysteresis around the outdoor temperature switchpoint for automatic "
+            "heating/cooling mode changes. Below switchpoint minus offset the "
+            "controller switches to heating; above switchpoint plus offset it "
+            "switches to cooling. Between these limits it retains the current mode. "
+            "This does not correct the outdoor temperature sensor.\n\n"
+            "Hysterese omkring udetemperaturgrænsen for automatisk skift mellem "
+            "varme og køling. Under grænsen minus offset skiftes til varme; over "
+            "grænsen plus offset skiftes til køling. Imellem grænserne beholdes "
+            "den aktuelle tilstand. Offsettet korrigerer ikke udeføleren."
+        ),
+        "min": 0,
+        "max": 200,
+        "step": 1,
+        "scale": 0.1,
+        "unit": "°C",
+        "icon": "mdi:thermometer",
     },
     {
         "name": "Min. kompressorstoptid",
@@ -642,12 +729,20 @@ ENTITIES = [
         "icon": "mdi:horse-variant-fast",
     },
     {
-        "name": "Afrim. min. kompressorhastighed %",
+        "name": "Afrim. min. kompressorhastighed",
         "register": 77,
-        "min": 0,
-        "max": 90,
+        "min": 300,
+        "max": 700,
         "step": 1,
+        "scale": 0.1,
+        "unit": "rps",
         "icon": "mdi:bag-personal",
+        "description": (
+            "The display range is 30–90; input is limited to 70 rps. "
+            "The rps unit is inferred from compressor behavior.\n\n"
+            "Displayets interval er 30–90; input er begrænset til 70 rps. "
+            "Enheden rps er udledt af kompressorens opførsel."
+        ),
     },
     {
         "name": "Afrim. EEV-åbning",
@@ -683,7 +778,7 @@ ENTITIES = [
         "register": 81,
         "description": "Compressor speed for defrost",
         "min": 300,
-        "max": 1200,
+        "max": 700,
         "step": 1,
         "scale": 0.1,
         "unit": "rps",
@@ -748,6 +843,16 @@ ENTITIES = [
     {
         "name": "Afrim. startforsinkelse",
         "register": 87,
+        "description": (
+            "A delay longer than the oil recovery duration may help prevent a "
+            "defrost triggered by a temporary temperature drop during oil recovery. "
+            "This depends on how the controller evaluates the start conditions; "
+            "it also delays defrost when genuinely needed.\n\n"
+            "En forsinkelse længere end oliereturens varighed kan muligvis "
+            "forhindre afrimning på grund af et kortvarigt temperaturfald under "
+            "olieretur. Det afhænger af, hvordan styringen vurderer "
+            "startbetingelserne, og forsinker også nødvendig afrimning."
+        ),
         "min": 0,
         "max": 90,
         "step": 1,
@@ -939,7 +1044,8 @@ ENTITIES = [
         "min": 300,
         "max": 550,
         "step": 1,
-        "unit": "0.1C",
+        "scale": 0.1,
+        "unit": "°C",
         "icon": "mdi:bathtub-outline",
     },
 ]
@@ -962,13 +1068,79 @@ for register, mode, interval in (
             "name": f"Eco kompressor maks. {mode} {interval}",
             "register": register,
             "min": 0,
-            "max": 800,
+            "max": 700,
             "step": 1,
             "scale": 0.1,
             "unit": "rps",
             "icon": "mdi:horse-variant-fast",
         }
     )
+
+for register, key, name in (
+    (465, "eco_hot_water_speed_above_9", "Eco hot water maximum speed above 9 C"),
+    (460, "eco_hot_water_speed_4_to_9", "Eco hot water maximum speed 4 to 9 C"),
+    (461, "eco_hot_water_speed_minus_3_to_4", "Eco hot water maximum speed -3 to 4 C"),
+    (462, "eco_hot_water_speed_minus_9_to_minus_3", "Eco hot water maximum speed -9 to -3 C"),
+    (463, "eco_hot_water_speed_minus_15_to_minus_9", "Eco hot water maximum speed -15 to -9 C"),
+    (464, "eco_hot_water_speed_below_minus_15", "Eco hot water maximum speed below -15 C"),
+):
+    ENTITIES.append(
+        {
+            "name": name,
+            "id": key,
+            "translation_key": key,
+            "register": register,
+            "min": 0,
+            "max": 700,
+            "step": 1,
+            "scale": 0.1,
+            "unit": "rps",
+            "mode": "box",
+            "require_ack": True,
+            "icon": "mdi:horse-variant-fast",
+            "description": (
+                "Eco mode hot water compressor speed: inferred from the display "
+                "and the register sequence. Input limits are provisional and "
+                "capped at 70 rps.\n\n"
+                "Eco-tilstandens kompressorhastighed for varmtvand: udledt af "
+                "displayet og registerrækkefølgen. Inputgrænserne er foreløbige "
+                "og begrænset til 70 rps."
+            ),
+        }
+    )
+
+for profile, base in (("01", 162), ("02", 166)):
+    for offset, key, label, maximum, scale, unit in (
+        (0, "evd_superheat", "EVD superheat setpoint", 1000, 0.1, "K"),
+        (1, "evi_superheat", "EVI superheat setpoint", 1000, 0.1, "K"),
+        (2, "evd_start_position", "EVD startup position", 100, 1, "%"),
+        (3, "max_speed", "maximum compressor speed", 700, 0.1, "rps"),
+    ):
+        translation_key = f"cooling_user_mode_{profile}_{key}"
+        ENTITIES.append(
+            {
+                "name": f"Cooling user mode {profile} {label}",
+                "id": translation_key,
+                "translation_key": translation_key,
+                "register": base + offset,
+                "min": 0,
+                "max": maximum,
+                "step": 1,
+                "scale": scale,
+                "unit": unit,
+                "mode": "box",
+                "require_ack": True,
+                "mode_register": 0,
+                "available_modes": (0, 3),
+                "icon": "mdi:snowflake",
+                "description": (
+                    "Cooling user mode profile inferred from the display and "
+                    "register sequence. Input limits are provisional.\n\n"
+                    "Kølingens user mode-profil er udledt af displayet og "
+                    "registerrækkefølgen. Inputgrænserne er foreløbige."
+                ),
+            }
+        )
 
 for user_mode, interval, base_register in (
     ("01", "10<ude<=14", 112),
@@ -986,7 +1158,7 @@ for user_mode, interval, base_register in (
         (0, "EVD SH setpunkt", 1000, 0.1, "K"),
         (1, "EVI SH setpunkt", 1000, 0.1, "K"),
         (2, "EVD startposition", 100, 1, "%"),
-        (3, "EEV position efter afrimning", 480, 1, "steps"),
+        (3, "afrim. EEV position efter afrimning", 480, 1, "steps"),
     ):
         ENTITIES.append(
             {
@@ -1000,3 +1172,13 @@ for user_mode, interval, base_register in (
                 "icon": "mdi:valve",
             }
         )
+
+for definition in ENTITIES:
+    register = definition["register"]
+    if 218 <= register <= 245:
+        definition["enabled_coil"] = 38
+    elif register in (246, 247, 250, 251, 254, 255, 258, 259):
+        definition["enabled_coil"] = 39
+    if register == 72 or 271 <= register <= 275:
+        definition["mode_register"] = 0
+        definition["available_modes"] = (0, 3)

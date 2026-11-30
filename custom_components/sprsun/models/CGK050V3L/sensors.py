@@ -1,5 +1,108 @@
 SENSORS = [
 
+    *[
+        {
+            "name": name,
+            "translation_key": key,
+            "register": register,
+            "scale": scale,
+            "unit": unit,
+            "icon": "mdi:tune",
+            "explanation": (
+                "Candidate setting inferred from the photographed display and "
+                "adjacent register values. Read-only until the mapping is verified.\n\n"
+                "Mulig indstilling udledt af displaybilledet og de tilstødende "
+                "registerværdier. Skrivebeskyttet indtil mappingen er verificeret."
+            ),
+        }
+        for register, key, name, scale, unit in (
+            (41, "evi_probe_min_candidate", "EVI pressure probe minimum", 0.1, "bar"),
+            (42, "evi_probe_max_candidate", "EVI pressure probe maximum", 0.1, "bar"),
+            (43, "evi_speed_candidate", "EVI compressor speed setpoint", 0.1, "rps"),
+            (44, "evi_discharge_superheat_candidate", "EVI discharge superheat setpoint", 0.1, "°C"),
+            (45, "evi_discharge_superheat_diff_candidate", "EVI discharge superheat differential", 0.1, "°C"),
+            (46, "evi_cooling_external_temp_candidate", "EVI cooling external temperature setpoint", 0.1, "°C"),
+            (47, "evi_cooling_external_diff_candidate", "EVI cooling external temperature differential", 0.1, "°C"),
+            (48, "evi_heating_external_temp_candidate", "EVI heating external temperature setpoint", 0.1, "°C"),
+            (49, "evi_heating_external_diff_candidate", "EVI heating external temperature differential", 0.1, "°C"),
+            (56, "fan_heating_ambient_temp_candidate", "Fan heating ambient temperature setpoint", 0.1, "°C"),
+            (57, "fan_heating_ambient_diff_candidate", "Fan heating ambient temperature differential", 0.1, "°C"),
+            (58, "fan_cooling_pressure_candidate", "Fan cooling discharge pressure setpoint", 0.1, "bar"),
+            (59, "fan_cooling_open_diff_candidate", "Fan cooling opening pressure differential", 0.1, "bar"),
+            (60, "fan_cooling_close_diff_candidate", "Fan cooling closing pressure differential", 0.1, "bar"),
+            (61, "fan_heating_pressure_candidate", "Fan heating suction pressure setpoint", 0.1, "bar"),
+            (62, "fan_heating_open_diff_candidate", "Fan heating opening pressure differential", 0.1, "bar"),
+            (63, "fan_heating_close_diff_candidate", "Fan heating closing pressure differential", 0.1, "bar"),
+            (65, "fan_address_candidate", "Fan address", 1, None),
+            (66, "fan_min_rpm_candidate", "Fan minimum speed", 0.1, "rpm"),
+            (67, "fan_max_rpm_candidate", "Fan maximum speed", 0.1, "rpm"),
+            (68, "fan_alarm_diff_candidate", "Fan speed alarm differential", 0.1, "rpm"),
+            (69, "fan_alarm_delay_candidate", "Fan speed alarm delay", 1, "s"),
+            (70, "fan_min_percent_candidate", "Fan minimum speed percentage", 0.1, "%"),
+            (71, "fan_max_percent_candidate", "Fan maximum speed percentage", 0.1, "%"),
+        )
+    ],
+    {
+        "name": "PID Kp (unverified)",
+        "translation_key": "pid_kp_candidate",
+        "register": 8,
+        "scale": 0.1,
+        "unit": "°C",
+        "explanation": (
+            "Candidate PID proportional setting. The register value matches the "
+            "displayed Kp, but the mapping is not verified. The manual says a "
+            "larger Kp makes adjustment faster and recommends against changing it.\n\n"
+            "Mulig PID-proportionalindstilling. Registerværdien svarer til Kp på "
+            "displayet, men mappingen er ikke verificeret. Manualen siger, at en "
+            "større Kp giver hurtigere regulering, og fraråder at ændre værdien."
+        ),
+        "icon": "mdi:tune",
+    },
+    {
+        "name": "PID integral time (unverified)",
+        "translation_key": "pid_integral_candidate",
+        "register": 9,
+        "unit": "s",
+        "explanation": (
+            "Candidate PID integral time. The value matches the display, but the "
+            "register mapping is not verified. The integral term addresses "
+            "persistent deviation from the temperature target. The manual "
+            "recommends against changing this parameter.\n\n"
+            "Mulig PID-integraltid. Værdien svarer til displayet, men register-"
+            "mappingen er ikke verificeret. Integralleddet håndterer vedvarende "
+            "afvigelse fra temperaturmålet. Manualen fraråder at ændre parameteren."
+        ),
+        "icon": "mdi:tune",
+    },
+    {
+        "name": "PID differential time (unverified)",
+        "translation_key": "pid_differential_candidate",
+        "register": 10,
+        "unit": "s",
+        "explanation": (
+            "Candidate PID differential time. The value matches the display, but "
+            "the register mapping is not verified. The differential term relates "
+            "to the rate of change; a zero value does not establish whether the "
+            "entire PID controller is disabled. The manual recommends against changes.\n\n"
+            "Mulig PID-differentialtid. Værdien svarer til displayet, men register-"
+            "mappingen er ikke verificeret. Differentialleddet vedrører ændrings-"
+            "hastigheden; værdien nul viser ikke, om hele PID-reguleringen er slået "
+            "fra. Manualen fraråder ændringer."
+        ),
+        "icon": "mdi:tune",
+    },
+    {
+        "name": "Clock weekday",
+        "translation_key": "clock_weekday",
+        "register": 187,
+        "device_class": "enum",
+        "options": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
+        "mapping": {
+            1: "monday", 2: "tuesday", 3: "wednesday", 4: "thursday",
+            5: "friday", 6: "saturday", 7: "sunday",
+        },
+        "icon": "mdi:calendar",
+    },
     {
         "name": "Returtemperatur",
         "unique_id": "temp_return",

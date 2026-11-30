@@ -1,4 +1,225 @@
 {
+  "entity": {
+    "number": {
+      "evi_startup_outlet_temperature": {
+        "name": "EVI startudløbstemperatur"
+      },
+      "evi_startup_opening_1": {
+        "name": "EVI startåbning 1"
+      },
+      "evi_startup_opening_2": {
+        "name": "EVI startåbning 2"
+      },
+      "eco_hot_water_speed_above_9": {
+        "name": "Eco varmtvand maksimal kompressorhastighed over 9 °C"
+      },
+      "eco_hot_water_speed_4_to_9": {
+        "name": "Eco varmtvand maksimal kompressorhastighed 4 til 9 °C"
+      },
+      "eco_hot_water_speed_minus_3_to_4": {
+        "name": "Eco varmtvand maksimal kompressorhastighed −3 til 4 °C"
+      },
+      "eco_hot_water_speed_minus_9_to_minus_3": {
+        "name": "Eco varmtvand maksimal kompressorhastighed −9 til −3 °C"
+      },
+      "eco_hot_water_speed_minus_15_to_minus_9": {
+        "name": "Eco varmtvand maksimal kompressorhastighed −15 til −9 °C"
+      },
+      "eco_hot_water_speed_below_minus_15": {
+        "name": "Eco varmtvand maksimal kompressorhastighed under −15 °C"
+      },
+      "cooling_user_mode_01_evd_superheat": {
+        "name": "User mode køling 01 EVD overhedningssetpunkt"
+      },
+      "cooling_user_mode_01_evi_superheat": {
+        "name": "User mode køling 01 EVI overhedningssetpunkt"
+      },
+      "cooling_user_mode_01_evd_start_position": {
+        "name": "User mode køling 01 EVD startposition"
+      },
+      "cooling_user_mode_01_max_speed": {
+        "name": "User mode køling 01 maksimal kompressorhastighed"
+      },
+      "cooling_user_mode_02_evd_superheat": {
+        "name": "User mode køling 02 EVD overhedningssetpunkt"
+      },
+      "cooling_user_mode_02_evi_superheat": {
+        "name": "User mode køling 02 EVI overhedningssetpunkt"
+      },
+      "cooling_user_mode_02_evd_start_position": {
+        "name": "User mode køling 02 EVD startposition"
+      },
+      "cooling_user_mode_02_max_speed": {
+        "name": "User mode køling 02 maksimal kompressorhastighed"
+      },
+      "oil_recovery_min_request_threshold": {
+        "name": "Olieretur minimumsgrænse for anmodning"
+      },
+      "oil_recovery_speed_threshold": {
+        "name": "Olieretur hastighedsgrænse"
+      },
+      "oil_recovery_activation_delay": {
+        "name": "Olieretur aktiveringsforsinkelse"
+      },
+      "oil_recovery_forced_speed": {
+        "name": "Olieretur tvungen hastighed"
+      },
+      "oil_recovery_forced_duration": {
+        "name": "Olieretur varighed"
+      },
+      "oil_recovery_defrost_max_speed": {
+        "name": "Olieretur og afrimning maksimal hastighed"
+      },
+      "legionella_temperature": {
+        "name": "Antilegionella-temperatur"
+      },
+      "ambient_cooling_heating_switch_temp": {
+        "name": "Udetemperaturgrænse for automatisk varme/køling"
+      },
+      "ambient_cooling_heating_switch_offset": {
+        "name": "Udetemperaturoffset for automatisk varme/køling"
+      }
+    },
+    "date": {
+      "clock_date": {
+        "name": "Varmepumpens dato"
+      }
+    },
+    "sensor": {
+      "evi_probe_min_candidate": {
+        "name": "EVI trykføler minimum (kandidat)"
+      },
+      "evi_probe_max_candidate": {
+        "name": "EVI trykføler maksimum (kandidat)"
+      },
+      "evi_speed_candidate": {
+        "name": "EVI kompressorhastighedsgrænse (kandidat)"
+      },
+      "evi_discharge_superheat_candidate": {
+        "name": "EVI overhedning på tryksiden (kandidat)"
+      },
+      "evi_discharge_superheat_diff_candidate": {
+        "name": "EVI overhedningsdifferens på tryksiden (kandidat)"
+      },
+      "evi_cooling_external_temp_candidate": {
+        "name": "EVI udetemperaturgrænse køling (kandidat)"
+      },
+      "evi_cooling_external_diff_candidate": {
+        "name": "EVI udetemperaturdifferens køling (kandidat)"
+      },
+      "evi_heating_external_temp_candidate": {
+        "name": "EVI udetemperaturgrænse opvarmning (kandidat)"
+      },
+      "evi_heating_external_diff_candidate": {
+        "name": "EVI udetemperaturdifferens opvarmning (kandidat)"
+      },
+      "fan_heating_ambient_temp_candidate": {
+        "name": "Ventilator udetemperaturgrænse opvarmning (kandidat)"
+      },
+      "fan_heating_ambient_diff_candidate": {
+        "name": "Ventilator udetemperaturdifferens opvarmning (kandidat)"
+      },
+      "fan_cooling_pressure_candidate": {
+        "name": "Ventilator tryksidetryk køling (kandidat)"
+      },
+      "fan_cooling_open_diff_candidate": {
+        "name": "Ventilator start-trykdifferens køling (kandidat)"
+      },
+      "fan_cooling_close_diff_candidate": {
+        "name": "Ventilator stop-trykdifferens køling (kandidat)"
+      },
+      "fan_heating_pressure_candidate": {
+        "name": "Ventilator sugetryk opvarmning (kandidat)"
+      },
+      "fan_heating_open_diff_candidate": {
+        "name": "Ventilator start-trykdifferens opvarmning (kandidat)"
+      },
+      "fan_heating_close_diff_candidate": {
+        "name": "Ventilator stop-trykdifferens opvarmning (kandidat)"
+      },
+      "fan_address_candidate": {
+        "name": "Ventilatoradresse (kandidat)"
+      },
+      "fan_min_rpm_candidate": {
+        "name": "Ventilator minimumshastighed (kandidat)"
+      },
+      "fan_max_rpm_candidate": {
+        "name": "Ventilator maksimumhastighed (kandidat)"
+      },
+      "fan_alarm_diff_candidate": {
+        "name": "Ventilator alarmdifferens (kandidat)"
+      },
+      "fan_alarm_delay_candidate": {
+        "name": "Ventilator alarmforsinkelse (kandidat)"
+      },
+      "fan_min_percent_candidate": {
+        "name": "Ventilator minimumshastighed i procent (kandidat)"
+      },
+      "fan_max_percent_candidate": {
+        "name": "Ventilator maksimumhastighed i procent (kandidat)"
+      },
+      "pid_kp_candidate": {
+        "name": "PID Kp (ubekræftet)"
+      },
+      "pid_integral_candidate": {
+        "name": "PID-integraltid (ubekræftet)"
+      },
+      "pid_differential_candidate": {
+        "name": "PID-differentialtid (ubekræftet)"
+      },
+      "clock_weekday": {
+        "name": "Urets ugedag",
+        "state": {
+          "monday": "Mandag",
+          "tuesday": "Tirsdag",
+          "wednesday": "Onsdag",
+          "thursday": "Torsdag",
+          "friday": "Fredag",
+          "saturday": "Lørdag",
+          "sunday": "Søndag"
+        }
+      }
+    },
+    "select": {
+      "legionella_weekday": {
+        "name": "Antilegionella-ugedag",
+        "state": {
+          "monday": "Mandag",
+          "tuesday": "Tirsdag",
+          "wednesday": "Onsdag",
+          "thursday": "Torsdag",
+          "friday": "Fredag",
+          "saturday": "Lørdag",
+          "sunday": "Søndag"
+        }
+      }
+    },
+    "time": {
+      "legionella_start": {
+        "name": "Antilegionella-starttid"
+      },
+      "legionella_end": {
+        "name": "Antilegionella-sluttid"
+      },
+      "clock_time": {
+        "name": "Varmepumpens klokkeslæt"
+      }
+    },
+    "switch": {
+      "legionella_enable": {
+        "name": "Antilegionella aktiveret"
+      },
+      "ambient_cooling_heating_switch_enable": {
+        "name": "Automatisk varme/køling efter udetemperatur"
+      },
+      "weekly_schedule_on_off": {
+        "name": "Ugeplan tænd/sluk (Display: Timezone onoff)"
+      },
+      "time_of_day_setpoint": {
+        "name": "Tid-på-dagen temperaturmål (Display: Timezone setpoint)"
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {

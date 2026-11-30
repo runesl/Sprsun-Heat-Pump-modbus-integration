@@ -50,18 +50,4 @@ ENTITIES = [
             4: "mdi:radiator",
         },
     },
-    {
-        "name": "Ugedag",
-        "register": 187,
-        "options": {
-            1: "Mandag",
-            2: "Tirsdag",
-            3: "Onsdag",
-            4: "Torsdag",
-            5: "Fredag",
-            6: "Lørdag",
-            7: "Søndag",
-        },
-        "icon": "mdi:timer-edit",
-    },
 ]

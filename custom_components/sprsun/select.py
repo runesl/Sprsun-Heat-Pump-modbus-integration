@@ -6,6 +6,7 @@ from homeassistant.config_entries import ConfigEntry
 
 from .const import DOMAIN
 from .coordinator import SprsunCoordinator
+from .legionella import SprsunLegionellaWeekday
 
 # Importy selectów modelowych
 from .models.CGK050V3L.selects import ENTITIES as SELECTS_050
@@ -32,6 +33,8 @@ async def async_setup_entry(
         SprsunGenericSelect(coordinator, entry.entry_id, model, definition)
         for definition in selects_def
     ]
+    if model.lower() == "cgk_050v3l":
+        entities.append(SprsunLegionellaWeekday(coordinator, entry.entry_id, model))
 
     async_add_entities(entities)
 

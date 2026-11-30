@@ -146,7 +146,11 @@ class SprsunGenericSensor(SensorEntity):
         self._scale = definition.get("scale", 1)
         self._signed = definition.get("signed", False)
 
-        self._attr_name = definition["name"]
+        if translation_key := definition.get("translation_key"):
+            self._attr_has_entity_name = True
+            self._attr_translation_key = translation_key
+        else:
+            self._attr_name = definition["name"]
         self._attr_unique_id = f"{DOMAIN}_{model}_sensor_{self._register}"
 
         slug = slugify(f"sprsun_{model}_{definition['name']}")
@@ -156,6 +160,7 @@ class SprsunGenericSensor(SensorEntity):
         self._attr_native_unit_of_measurement = definition.get("unit")
         self._attr_device_class = definition.get("device_class")
         self._attr_state_class = definition.get("state_class")
+        self._attr_options = definition.get("options")
         self._attr_icon = definition.get("icon")
         self._icon_map = definition.get("icon_map")
 
@@ -181,6 +186,11 @@ class SprsunGenericSensor(SensorEntity):
             return mapping.get(raw, raw)
 
         return raw
+
+    @property
+    def extra_state_attributes(self):
+        description = self._def.get("explanation")
+        return {"description": description} if description else None
 
     @property
     def icon(self):

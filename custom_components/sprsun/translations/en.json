@@ -1,4 +1,225 @@
 {
+  "entity": {
+    "number": {
+      "evi_startup_outlet_temperature": {
+        "name": "EVI startup outlet temperature"
+      },
+      "evi_startup_opening_1": {
+        "name": "EVI startup opening 1"
+      },
+      "evi_startup_opening_2": {
+        "name": "EVI startup opening 2"
+      },
+      "eco_hot_water_speed_above_9": {
+        "name": "Eco hot water maximum speed above 9 C"
+      },
+      "eco_hot_water_speed_4_to_9": {
+        "name": "Eco hot water maximum speed 4 to 9 C"
+      },
+      "eco_hot_water_speed_minus_3_to_4": {
+        "name": "Eco hot water maximum speed -3 to 4 C"
+      },
+      "eco_hot_water_speed_minus_9_to_minus_3": {
+        "name": "Eco hot water maximum speed -9 to -3 C"
+      },
+      "eco_hot_water_speed_minus_15_to_minus_9": {
+        "name": "Eco hot water maximum speed -15 to -9 C"
+      },
+      "eco_hot_water_speed_below_minus_15": {
+        "name": "Eco hot water maximum speed below -15 C"
+      },
+      "cooling_user_mode_01_evd_superheat": {
+        "name": "Cooling user mode 01 EVD superheat setpoint"
+      },
+      "cooling_user_mode_01_evi_superheat": {
+        "name": "Cooling user mode 01 EVI superheat setpoint"
+      },
+      "cooling_user_mode_01_evd_start_position": {
+        "name": "Cooling user mode 01 EVD startup position"
+      },
+      "cooling_user_mode_01_max_speed": {
+        "name": "Cooling user mode 01 maximum compressor speed"
+      },
+      "cooling_user_mode_02_evd_superheat": {
+        "name": "Cooling user mode 02 EVD superheat setpoint"
+      },
+      "cooling_user_mode_02_evi_superheat": {
+        "name": "Cooling user mode 02 EVI superheat setpoint"
+      },
+      "cooling_user_mode_02_evd_start_position": {
+        "name": "Cooling user mode 02 EVD startup position"
+      },
+      "cooling_user_mode_02_max_speed": {
+        "name": "Cooling user mode 02 maximum compressor speed"
+      },
+      "oil_recovery_min_request_threshold": {
+        "name": "Oil recovery minimum request threshold"
+      },
+      "oil_recovery_speed_threshold": {
+        "name": "Oil recovery speed threshold"
+      },
+      "oil_recovery_activation_delay": {
+        "name": "Oil recovery activation delay"
+      },
+      "oil_recovery_forced_speed": {
+        "name": "Oil recovery forced speed"
+      },
+      "oil_recovery_forced_duration": {
+        "name": "Oil recovery forced duration"
+      },
+      "oil_recovery_defrost_max_speed": {
+        "name": "Oil recovery and defrost maximum speed"
+      },
+      "legionella_temperature": {
+        "name": "Antilegionella temperature setpoint"
+      },
+      "ambient_cooling_heating_switch_temp": {
+        "name": "Ambient temp. cooling/heating switch temp."
+      },
+      "ambient_cooling_heating_switch_offset": {
+        "name": "Ambient temp. cooling/heating switch offset"
+      }
+    },
+    "date": {
+      "clock_date": {
+        "name": "Heat pump clock date"
+      }
+    },
+    "sensor": {
+      "evi_probe_min_candidate": {
+        "name": "EVI pressure probe minimum"
+      },
+      "evi_probe_max_candidate": {
+        "name": "EVI pressure probe maximum"
+      },
+      "evi_speed_candidate": {
+        "name": "EVI compressor speed setpoint"
+      },
+      "evi_discharge_superheat_candidate": {
+        "name": "EVI discharge superheat setpoint"
+      },
+      "evi_discharge_superheat_diff_candidate": {
+        "name": "EVI discharge superheat differential"
+      },
+      "evi_cooling_external_temp_candidate": {
+        "name": "EVI cooling external temperature setpoint"
+      },
+      "evi_cooling_external_diff_candidate": {
+        "name": "EVI cooling external temperature differential"
+      },
+      "evi_heating_external_temp_candidate": {
+        "name": "EVI heating external temperature setpoint"
+      },
+      "evi_heating_external_diff_candidate": {
+        "name": "EVI heating external temperature differential"
+      },
+      "fan_heating_ambient_temp_candidate": {
+        "name": "Fan heating ambient temperature setpoint"
+      },
+      "fan_heating_ambient_diff_candidate": {
+        "name": "Fan heating ambient temperature differential"
+      },
+      "fan_cooling_pressure_candidate": {
+        "name": "Fan cooling discharge pressure setpoint"
+      },
+      "fan_cooling_open_diff_candidate": {
+        "name": "Fan cooling opening pressure differential"
+      },
+      "fan_cooling_close_diff_candidate": {
+        "name": "Fan cooling closing pressure differential"
+      },
+      "fan_heating_pressure_candidate": {
+        "name": "Fan heating suction pressure setpoint"
+      },
+      "fan_heating_open_diff_candidate": {
+        "name": "Fan heating opening pressure differential"
+      },
+      "fan_heating_close_diff_candidate": {
+        "name": "Fan heating closing pressure differential"
+      },
+      "fan_address_candidate": {
+        "name": "Fan address"
+      },
+      "fan_min_rpm_candidate": {
+        "name": "Fan minimum speed"
+      },
+      "fan_max_rpm_candidate": {
+        "name": "Fan maximum speed"
+      },
+      "fan_alarm_diff_candidate": {
+        "name": "Fan speed alarm differential"
+      },
+      "fan_alarm_delay_candidate": {
+        "name": "Fan speed alarm delay"
+      },
+      "fan_min_percent_candidate": {
+        "name": "Fan minimum speed percentage"
+      },
+      "fan_max_percent_candidate": {
+        "name": "Fan maximum speed percentage"
+      },
+      "pid_kp_candidate": {
+        "name": "PID Kp (unverified)"
+      },
+      "pid_integral_candidate": {
+        "name": "PID integral time (unverified)"
+      },
+      "pid_differential_candidate": {
+        "name": "PID differential time (unverified)"
+      },
+      "clock_weekday": {
+        "name": "Clock weekday",
+        "state": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        }
+      }
+    },
+    "select": {
+      "legionella_weekday": {
+        "name": "Antilegionella weekday",
+        "state": {
+          "monday": "Monday",
+          "tuesday": "Tuesday",
+          "wednesday": "Wednesday",
+          "thursday": "Thursday",
+          "friday": "Friday",
+          "saturday": "Saturday",
+          "sunday": "Sunday"
+        }
+      }
+    },
+    "time": {
+      "legionella_start": {
+        "name": "Antilegionella start time"
+      },
+      "legionella_end": {
+        "name": "Antilegionella end time"
+      },
+      "clock_time": {
+        "name": "Heat pump clock time"
+      }
+    },
+    "switch": {
+      "legionella_enable": {
+        "name": "Antilegionella enable"
+      },
+      "ambient_cooling_heating_switch_enable": {
+        "name": "Ambient temp. cooling/heating switch enable"
+      },
+      "weekly_schedule_on_off": {
+        "name": "Weekly schedule on/off (Timezone onoff)"
+      },
+      "time_of_day_setpoint": {
+        "name": "Time-of-day temperature setpoint (Timezone setpoint)"
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {

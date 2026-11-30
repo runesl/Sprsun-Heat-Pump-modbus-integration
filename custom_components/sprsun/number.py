@@ -1,13 +1,16 @@
 import logging
+import math
 
 from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify
 from homeassistant.config_entries import ConfigEntry
 
 from .const import DOMAIN
 from .coordinator import SprsunCoordinator
+from .legionella import SprsunLegionellaTemperature
 
 # Import definicji numberów per model
 from .models.CGK050V3L.numbers import ENTITIES as NUMBERS_050
@@ -39,6 +42,8 @@ async def async_setup_entry(
         SprsunNumberEntity(coordinator, entry.entry_id, model, definition)
         for definition in numbers_def
     ]
+    if model.lower() == "cgk_050v3l":
+        entities.append(SprsunLegionellaTemperature(coordinator, entry.entry_id, model))
 
     async_add_entities(entities)
 
@@ -67,10 +72,14 @@ class SprsunNumberEntity(NumberEntity):
 
         self._register = definition["register"]
 
-        self._attr_name = definition["name"]
+        if translation_key := definition.get("translation_key"):
+            self._attr_has_entity_name = True
+            self._attr_translation_key = translation_key
+        else:
+            self._attr_name = definition["name"]
         self._attr_unique_id = f"{DOMAIN}_{model}_number_{self._register}"
 
-        slug = slugify(f"sprsun_{model}_{definition['name']}")
+        slug = slugify(f"sprsun_{model}_{definition.get('id', definition['name'])}")
 
         self.entity_id = f"number.{slug}"
         self._scale = definition.get("scale", 1.0)
@@ -92,6 +101,18 @@ class SprsunNumberEntity(NumberEntity):
         )
 
     @property
+    def available(self) -> bool:
+        enabled_coil = self._def.get("enabled_coil")
+        return self._attr_available and (
+            enabled_coil is None
+            or self.coordinator.data_coils.get(enabled_coil) is True
+        ) and (
+            "available_modes" not in self._def
+            or self.coordinator.data.get(self._def["mode_register"])
+            in self._def["available_modes"]
+        )
+
+    @property
     def native_value(self):
         val = self.coordinator.data.get(self._register)
         if val is not None:
@@ -106,6 +127,25 @@ class SprsunNumberEntity(NumberEntity):
         return {"description": description} if description else None
 
     async def async_set_native_value(self, value: float) -> None:
+        if self._def.get("require_ack"):
+            if not self.available:
+                raise HomeAssistantError("Setting is not available")
+            if (
+                not math.isfinite(value)
+                or not self._attr_native_min_value <= value <= self._attr_native_max_value
+            ):
+                raise HomeAssistantError("Value outside the allowed range")
+            raw_value = round(value / self._scale)
+            if (
+                not math.isclose(value, raw_value * self._scale, rel_tol=0, abs_tol=1e-8)
+                or (raw_value - self._def["min"]) % self._def["step"]
+            ):
+                raise HomeAssistantError("Value does not match the allowed step")
+            if not await self.coordinator.client.write_register(self._register, raw_value):
+                raise HomeAssistantError(f"Failed to write register {self._register}")
+            await self.coordinator.async_request_refresh()
+            return
+
         try:
             raw_value = round(value / self._scale)
             if self._signed:

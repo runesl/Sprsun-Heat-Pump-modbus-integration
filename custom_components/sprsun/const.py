@@ -15,4 +15,4 @@ MODELS = {
     "CGK-050V3L": "cgk_050v3l",
 }
 
-PLATFORMS = ["sensor", "binary_sensor", "number", "switch", "select", "climate", "button"]
+PLATFORMS = ["sensor", "binary_sensor", "number", "switch", "select", "climate", "button", "time", "date"]

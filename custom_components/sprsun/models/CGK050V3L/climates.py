@@ -1044,6 +1044,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion køletemperatur X1",
         "unique_id": "funkcja_czasowa_temperatura_chlodzenia_x1",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1077,6 +1078,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion opvarmningstemperatur X1",
         "unique_id": "funkcja_czasowa_temperatura_ogrzewania_x1",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1110,6 +1112,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion køletemperatur X2",
         "unique_id": "funkcja_czasowa_temperatura_chlodzenia_x2",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1143,6 +1146,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion opvarmningstemperatur X2",
         "unique_id": "funkcja_czasowa_temperatura_ogrzewania_x2",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1176,6 +1180,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion køletemperatur X3",
         "unique_id": "funkcja_czasowa_temperatura_chlodzenia_x3",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1209,6 +1214,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion opvarmningstemperatur X3",
         "unique_id": "funkcja_czasowa_temperatura_ogrzewania_x3",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1242,6 +1248,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion køletemperatur X4",
         "unique_id": "funkcja_czasowa_temperatura_chlodzenia_x4",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1275,6 +1282,7 @@ ENTITIES = [
     {
         "name": "Tidsfunktion opvarmningstemperatur X4",
         "unique_id": "funkcja_czasowa_temperatura_ogrzewania_x4",
+        "enabled_coil": 39,
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
@@ -1370,3 +1378,10 @@ ENTITIES = [
     },
 
 ]
+
+for definition in ENTITIES:
+    if definition.get("target_temp_register") in (
+        2, 248, 252, 256, 260, 276, 277, 278, 279, 288, 289, 290, 336
+    ):
+        definition["mode_register"] = 0
+        definition["available_modes"] = (0, 3)

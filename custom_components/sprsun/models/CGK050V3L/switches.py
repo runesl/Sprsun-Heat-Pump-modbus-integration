@@ -74,7 +74,9 @@ ENTITIES = [
         "icon_off": "mdi:gauge",
     },
     {
-        "name": "Tidsfunktion Ugeplan",
+        "name": "Weekly schedule on/off",
+        "id": "weekly_schedule_on_off",
+        "translation_key": "weekly_schedule_on_off",
         "address": 38,
         "command_on": 1,
         "command_off": 0,
@@ -82,7 +84,7 @@ ENTITIES = [
         "verify": {
             "address": 38,
             "delay": 0,
-            "input_type": "discrete",
+            "input_type": "coil",
             "state_on": True,
             "state_off": False,
         },
@@ -90,7 +92,9 @@ ENTITIES = [
         "icon_off": "mdi:timer-off",
     },
     {
-        "name": "Tidsfunktion Timeplan",
+        "name": "Time-of-day temperature setpoint",
+        "id": "time_of_day_setpoint",
+        "translation_key": "time_of_day_setpoint",
         "address": 39,
         "command_on": 1,
         "command_off": 0,
@@ -98,7 +102,7 @@ ENTITIES = [
         "verify": {
             "address": 39,
             "delay": 0,
-            "input_type": "discrete",
+            "input_type": "coil",
             "state_on": True,
             "state_off": False,
         },
@@ -152,7 +156,9 @@ ENTITIES = [
         "icon_off": "mdi:bathtub-outline",
     },
     {
-        "name": "Ambient temperature switch",
+        "name": "Ambient temp. cooling/heating switch enable",
+        "id": "ambient_cooling_heating_switch_enable",
+        "translation_key": "ambient_cooling_heating_switch_enable",
         "address": 52,
         "command_on": 1,
         "command_off": 0,
