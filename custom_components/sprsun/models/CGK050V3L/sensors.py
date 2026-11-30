@@ -207,7 +207,7 @@ SENSORS = [
         "unique_id": "y1_wentylator",
         "register": 197,
         "unit": "%",
-        "scale": 1,
+        "scale": 0.1,
         "icon": "mdi:fan",
     },
     {
@@ -235,7 +235,8 @@ SENSORS = [
     {
         "name": "Ventilator 1 måling",
         "unique_id": "dc_fan_1_feedback",
-        "register": 202,
+        "register": 200,
+        "unique_register": 202,
         "unit": "rpm",
         "state_class": "measurement",
         "scale": 1,
@@ -254,7 +255,8 @@ SENSORS = [
     {
         "name": "Ventilator 2 måling",
         "unique_id": "dc_fan_2_feedback",
-        "register": 200,
+        "register": 202,
+        "unique_register": 200,
         "unit": "rpm",
         "state_class": "measurement",
         "scale": 1,

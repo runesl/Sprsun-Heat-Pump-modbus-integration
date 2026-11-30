@@ -151,7 +151,8 @@ class SprsunGenericSensor(SensorEntity):
             self._attr_translation_key = translation_key
         else:
             self._attr_name = definition["name"]
-        self._attr_unique_id = f"{DOMAIN}_{model}_sensor_{self._register}"
+        unique_register = definition.get("unique_register", self._register)
+        self._attr_unique_id = f"{DOMAIN}_{model}_sensor_{unique_register}"
 
         slug = slugify(f"sprsun_{model}_{definition['name']}")
 

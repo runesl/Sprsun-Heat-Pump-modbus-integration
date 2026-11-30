@@ -1,6 +1,33 @@
 {
   "entity": {
     "number": {
+      "display_temperature_sensor_offset": {
+        "name": "Display temperature sensor offset"
+      },
+      "outlet_temperature_sensor_offset": {
+        "name": "Outlet temperature sensor offset"
+      },
+      "outdoor_temperature_sensor_offset": {
+        "name": "Outdoor temperature sensor offset"
+      },
+      "discharge_temperature_sensor_offset": {
+        "name": "Discharge temperature sensor offset"
+      },
+      "suction_temperature_sensor_offset": {
+        "name": "Suction temperature sensor offset"
+      },
+      "hot_water_temperature_sensor_offset": {
+        "name": "Hot water temperature sensor offset"
+      },
+      "evaporator_temperature_sensor_offset": {
+        "name": "Evaporator temperature sensor offset"
+      },
+      "compression_sensor_offset": {
+        "name": "Compression sensor offset (positive)"
+      },
+      "suction_pressure_sensor_offset": {
+        "name": "Suction pressure sensor offset (positive)"
+      },
       "evi_startup_outlet_temperature": {
         "name": "EVI startup outlet temperature"
       },

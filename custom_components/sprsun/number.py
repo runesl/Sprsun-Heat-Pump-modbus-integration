@@ -71,6 +71,7 @@ class SprsunNumberEntity(NumberEntity):
         self._def = definition
 
         self._register = definition["register"]
+        self._word_count = definition.get("word_count", 1)
 
         if translation_key := definition.get("translation_key"):
             self._attr_has_entity_name = True
@@ -116,6 +117,11 @@ class SprsunNumberEntity(NumberEntity):
     def native_value(self):
         val = self.coordinator.data.get(self._register)
         if val is not None:
+            if self._word_count == 2:
+                low_word = self.coordinator.data.get(self._register + 1)
+                if low_word is None:
+                    return None
+                val = (val << 16) | low_word
             if self._signed and val > 32767:
                 val -= 65536
             return val * self._scale
@@ -141,7 +147,13 @@ class SprsunNumberEntity(NumberEntity):
                 or (raw_value - self._def["min"]) % self._def["step"]
             ):
                 raise HomeAssistantError("Value does not match the allowed step")
-            if not await self.coordinator.client.write_register(self._register, raw_value):
+            if self._word_count == 2:
+                success = await self.coordinator.client.write_registers(
+                    self._register, [raw_value >> 16, raw_value & 0xFFFF]
+                )
+            else:
+                success = await self.coordinator.client.write_register(self._register, raw_value)
+            if not success:
                 raise HomeAssistantError(f"Failed to write register {self._register}")
             await self.coordinator.async_request_refresh()
             return

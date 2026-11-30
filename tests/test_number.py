@@ -50,7 +50,10 @@ class NumberEntityTests(unittest.IsolatedAsyncioTestCase):
     def make_entity(self, register, raw):
         coordinator = SimpleNamespace(
             data={register: raw},
-            client=SimpleNamespace(write_register=AsyncMock(return_value=True)),
+            client=SimpleNamespace(
+                write_register=AsyncMock(return_value=True),
+                write_registers=AsyncMock(return_value=True),
+            ),
             async_request_refresh=AsyncMock(),
         )
         return self.entity_class(
@@ -77,6 +80,58 @@ class NumberEntityTests(unittest.IsolatedAsyncioTestCase):
         self.assertAlmostEqual(entity._attr_native_step, 0.1)
         await entity.async_set_native_value(45.5)
         entity.coordinator.client.write_register.assert_awaited_once_with(3, 455)
+
+    async def test_pressure_offsets_use_tenths_of_a_bar(self):
+        root = Path(__file__).resolve().parents[1] / "custom_components/sprsun"
+        for register, key in (
+            (305, "compression_sensor_offset"),
+            (306, "suction_pressure_sensor_offset"),
+        ):
+            with self.subTest(register=register):
+                entity = self.make_entity(register, 20)
+                self.assertAlmostEqual(entity.native_value, 2.0)
+                self.assertEqual(entity._attr_native_unit_of_measurement, "bar")
+                self.assertEqual(entity._attr_native_min_value, 0)
+                self.assertAlmostEqual(entity._attr_native_max_value, 9.9)
+                self.assertAlmostEqual(entity._attr_native_step, 0.1)
+                self.assertEqual(entity._attr_translation_key, key)
+                self.assertIn("Positiv", entity.extra_state_attributes["description"])
+                await entity.async_set_native_value(0.3)
+                entity.coordinator.client.write_register.assert_awaited_once_with(register, 3)
+                with self.assertRaises(RuntimeError):
+                    await entity.async_set_native_value(-0.1)
+                for filename in ("strings.json", "translations/en.json", "translations/da.json"):
+                    translations = json.loads((root / filename).read_text())["entity"]["number"]
+                    self.assertTrue(translations[key]["name"])
+
+    async def test_temperature_sensor_offsets_use_tenths_of_a_degree(self):
+        root = Path(__file__).resolve().parents[1] / "custom_components/sprsun"
+        danish = json.loads((root / "translations/da.json").read_text())["entity"]["number"]
+        for register in (300, 301, 302, 303, 304, 307, 308):
+            with self.subTest(register=register):
+                entity = self.make_entity(register, 20)
+                self.assertAlmostEqual(entity.native_value, 2.0)
+                self.assertEqual(entity._attr_native_unit_of_measurement, "°C")
+                self.assertAlmostEqual(entity._attr_native_step, 0.1)
+                self.assertAlmostEqual(entity._attr_native_max_value, 9.9)
+                self.assertTrue(danish[entity._attr_translation_key]["name"].startswith("Offset "))
+                await entity.async_set_native_value(2.1)
+                entity.coordinator.client.write_register.assert_awaited_once_with(register, 21)
+
+    async def test_address_reads_and_writes_two_big_endian_words(self):
+        entity = self.make_entity(74, 0)
+        self.assertIsNone(entity.native_value)
+        entity.coordinator.data[75] = 1
+        self.assertEqual(entity.native_value, 1)
+        await entity.async_set_native_value(2)
+        entity.coordinator.client.write_registers.assert_awaited_once_with(74, [0, 2])
+        entity.coordinator.client.write_register.assert_not_awaited()
+        entity.coordinator.async_request_refresh.assert_awaited_once()
+        with self.assertRaises(RuntimeError):
+            await entity.async_set_native_value(0)
+        entity.coordinator.client.write_registers.return_value = False
+        with self.assertRaises(RuntimeError):
+            await entity.async_set_native_value(2)
 
     async def test_oil_recovery_settings_read_write_and_translate(self):
         root = Path(__file__).resolve().parents[1] / "custom_components/sprsun"

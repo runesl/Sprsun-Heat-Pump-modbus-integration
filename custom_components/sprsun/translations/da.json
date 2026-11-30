@@ -1,6 +1,33 @@
 {
   "entity": {
     "number": {
+      "display_temperature_sensor_offset": {
+        "name": "Offset displaytemperatursensor"
+      },
+      "outlet_temperature_sensor_offset": {
+        "name": "Offset fremløbstemperatursensor"
+      },
+      "outdoor_temperature_sensor_offset": {
+        "name": "Offset udetemperatursensor"
+      },
+      "discharge_temperature_sensor_offset": {
+        "name": "Offset tryksidetemperatursensor"
+      },
+      "suction_temperature_sensor_offset": {
+        "name": "Offset sugetemperatursensor"
+      },
+      "hot_water_temperature_sensor_offset": {
+        "name": "Offset varmtvandstemperatursensor"
+      },
+      "evaporator_temperature_sensor_offset": {
+        "name": "Offset fordampertemperatursensor"
+      },
+      "compression_sensor_offset": {
+        "name": "Offset kompressionssensor (positivt)"
+      },
+      "suction_pressure_sensor_offset": {
+        "name": "Offset sugetrykssensor (positivt)"
+      },
       "evi_startup_outlet_temperature": {
         "name": "EVI startudløbstemperatur"
       },
