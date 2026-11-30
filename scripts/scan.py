@@ -1,6 +1,6 @@
 from pymodbus.client import ModbusTcpClient
 
-IP = "192.168.0.19"
+IP = "192.168.0.22"
 client = ModbusTcpClient(IP, port=502, timeout=3)
 client.connect()
 
@@ -22,5 +22,23 @@ for start, count in ranges:
             print(f"*** Mulig match: Offset {start + i} = {val}")
     else:
         print(f"Fejl ved {start}: {result}")
+
+bit_ranges = [
+    (0, 100),
+    (100, 100),
+]
+
+for label, read_bits in (
+    ("Coil", client.read_coils),
+    ("Discrete input", client.read_discrete_inputs),
+):
+    print(f"\n{label}s:")
+    for start, count in bit_ranges:
+        result = read_bits(start, count=count)
+        if not result.isError():
+            for i, value in enumerate(result.bits[:count]):
+                print(f"{label} offset {start + i} = {int(value)}")
+        else:
+            print(f"Fejl ved {label.lower()} {start}: {result}")
 
 client.close()

@@ -2,6 +2,7 @@ ENTITIES = [
     {
         "name": "Gendan pumpens fabriksindstillinger",
         "register": 57,
+        "write_type": "coil",
         "icon": "mdi:restore",
     },
     {

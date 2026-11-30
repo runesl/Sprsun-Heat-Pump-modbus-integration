@@ -8,6 +8,7 @@ from homeassistant.helpers import entity_registry as er
 
 from .const import DOMAIN
 from .coordinator import SprsunCoordinator
+from .dhw_compressor import WORK_MODE_REGISTER
 
 # Import definicji binary sensorów per model
 from .models.CGK050V3L.binary_sensors import BINARY_SENSORS as BINARY_050
@@ -46,6 +47,12 @@ async def async_setup_entry(
         SprsunBinarySensor(coordinator, entry.entry_id, model, definition)
         for definition in sensors_def
     ]
+    if model == "cgk_050v3l":
+        entities.append(
+            SprsunEstimatedDefrostBinarySensor(
+                coordinator, entry.entry_id, model
+            )
+        )
 
     async_add_entities(entities)
 
@@ -127,6 +134,61 @@ class SprsunBinarySensor(BinarySensorEntity):
     # ---------------------------------------------------------
     # DEVICE INFO
     # ---------------------------------------------------------
+
+    @property
+    def device_info(self):
+        return {
+            "identifiers": {(DOMAIN, self._entry_id)},
+            "name": f"Sprsun heat pump {self._model.upper().replace('_', '-')}",
+            "manufacturer": "Sprsun",
+            "model": self._model.upper().replace('_', '-'),
+        }
+
+
+class SprsunEstimatedDefrostBinarySensor(BinarySensorEntity):
+    """Estimate defrost from the observed reverse-cycle operating state."""
+
+    _attr_should_poll = False
+
+    def __init__(self, coordinator, entry_id, model):
+        self.coordinator = coordinator
+        self._entry_id = entry_id
+        self._model = model
+        self._attr_name = "Afrimning aktiv (estimeret)"
+        self._attr_unique_id = f"{DOMAIN}_{model}_defrost_active_estimated"
+        self.entity_id = (
+            f"binary_sensor.sprsun_{model}_defrost_active_estimated"
+        )
+        self._attr_icon = "mdi:snowflake-melt"
+
+    def _discrete_input(self, address):
+        bits = self.coordinator.data_discrete
+        if bits is None:
+            return None
+        try:
+            return bool(bits[address][0])
+        except (IndexError, TypeError):
+            return None
+
+    @property
+    def is_on(self):
+        mode = self.coordinator.data.get(WORK_MODE_REGISTER)
+        if mode not in (0, 1, 2):
+            return None
+
+        four_way_valve = self._discrete_input(7)
+        compressor = self._discrete_input(179)
+        fan = self._discrete_input(180)
+        if four_way_valve is None or compressor is None or fan is None:
+            return None
+        if mode == 0:
+            return False
+
+        return four_way_valve and compressor and not fan
+
+    @property
+    def available(self):
+        return self.coordinator.last_update_success and self.is_on is not None
 
     @property
     def device_info(self):

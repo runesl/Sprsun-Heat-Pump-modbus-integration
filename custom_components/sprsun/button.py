@@ -4,6 +4,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import slugify
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.exceptions import HomeAssistantError
 
 from .const import DOMAIN
 from .coordinator import SprsunCoordinator
@@ -38,7 +39,7 @@ async def async_setup_entry(
 
 
 class SprsunGenericButton(ButtonEntity):
-    """Button: write value 1 to Modbus register."""
+    """Button that writes to a Modbus register or coil."""
 
     _attr_should_poll = False
 
@@ -69,19 +70,15 @@ class SprsunGenericButton(ButtonEntity):
         }
 
     async def async_press(self) -> None:
-        """Pressing the button = write 1 to the register."""
+        """Write the button's activation value."""
+        write_type = self._def.get("write_type", "register")
         try:
-            await self.coordinator.client.write_register(self._register, 1)
-            _LOGGER.info(
-                "BUTTON %s: wrote 1 to register %s",
-                self._attr_name,
-                self._register,
-            )
+            if write_type == "coil":
+                success = await self.coordinator.client.write_coil(self._register, True)
+            else:
+                success = await self.coordinator.client.write_register(self._register, 1)
         except Exception as err:
-            _LOGGER.error(
-                "Error writing button %s (reg %s): %s",
-                self._attr_name,
-                self._register,
-                err,
-            )
-            self._attr_available = False
+            raise HomeAssistantError(f"Failed to activate {self._attr_name}") from err
+        if not success:
+            raise HomeAssistantError(f"Failed to activate {self._attr_name}")
+        _LOGGER.info("BUTTON %s: wrote to %s %s", self._attr_name, write_type, self._register)

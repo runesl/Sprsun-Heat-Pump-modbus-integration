@@ -1014,8 +1014,8 @@ ENTITIES = [
         "model_path": __file__,
         "data_type": "uint16",
         "input_type": "holding",
-        "current_temp_register": 297,
-        "target_temp_register": 297,
+        "current_temp_register": 338,
+        "target_temp_register": 338,
         "hvac_modes": ["heat", "off"],
         "hvac_mode_register": 0,
         "hvac_mode_values": {

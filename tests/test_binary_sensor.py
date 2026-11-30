@@ -53,12 +53,17 @@ class BinarySourceTests(unittest.IsolatedAsyncioTestCase):
         nodes = [
             node for node in ast.parse(source.read_text()).body
             if isinstance(node, (ast.ClassDef, ast.FunctionDef))
-            and node.name in ("SprsunBinarySensor", "resolve_source_entity_id")
+            and node.name in (
+                "SprsunBinarySensor",
+                "SprsunEstimatedDefrostBinarySensor",
+                "resolve_source_entity_id",
+            )
         ]
         namespace = {
             "BinarySensorEntity": object,
             "SprsunCoordinator": object,
             "DOMAIN": "sprsun",
+            "WORK_MODE_REGISTER": 215,
             "slugify": lambda value: value.lower().replace(" ", "_"),
             "MODEL_BINARY_MAP": {
                 MODEL: definitions("binary_sensors.py", "BINARY_SENSORS")
@@ -95,6 +100,7 @@ class BinarySourceTests(unittest.IsolatedAsyncioTestCase):
         )
         cls.namespace = namespace
         cls.entity_class = namespace["SprsunBinarySensor"]
+        cls.defrost_entity_class = namespace["SprsunEstimatedDefrostBinarySensor"]
         cls.counter_class = namespace["SprsunCounterSensor"]
         cls.resolve_source = staticmethod(namespace["resolve_source_entity_id"])
         cls.binary_definitions = definitions("binary_sensors.py", "BINARY_SENSORS")
@@ -107,6 +113,14 @@ class BinarySourceTests(unittest.IsolatedAsyncioTestCase):
             ),
             "test-entry", MODEL, definition,
         )
+
+    def make_defrost_entity(self, mode=1):
+        coordinator = SimpleNamespace(
+            data={215: mode},
+            data_discrete=[[False] for _ in range(200)],
+            last_update_success=True,
+        )
+        return self.defrost_entity_class(coordinator, "test-entry", MODEL)
 
     def test_shortnames_and_identity_do_not_depend_on_display_names(self):
         for definition in self.binary_definitions:
@@ -165,6 +179,33 @@ class BinarySourceTests(unittest.IsolatedAsyncioTestCase):
         entity.coordinator.data_discrete = [[True] for _ in range(200)]
         self.assertTrue(entity.available)
         self.assertTrue(entity.is_on)
+
+    def test_estimated_defrost_requires_heating_mode_and_reverse_cycle_signals(self):
+        for mode in (1, 2):
+            with self.subTest(mode=mode):
+                entity = self.make_defrost_entity(mode)
+                entity.coordinator.data_discrete[7][0] = True
+                entity.coordinator.data_discrete[179][0] = True
+                entity.coordinator.data_discrete[180][0] = True
+                self.assertFalse(entity.is_on)
+                entity.coordinator.data_discrete[180][0] = False
+                self.assertTrue(entity.is_on)
+
+        cooling = self.make_defrost_entity(0)
+        cooling.coordinator.data_discrete[7][0] = True
+        cooling.coordinator.data_discrete[179][0] = True
+        self.assertFalse(cooling.is_on)
+
+    def test_estimated_defrost_is_unavailable_when_a_source_is_unknown(self):
+        entity = self.make_defrost_entity()
+        entity.coordinator.data_discrete = None
+        self.assertIsNone(entity.is_on)
+        self.assertFalse(entity.available)
+
+        entity.coordinator.data_discrete = [[False] for _ in range(200)]
+        entity.coordinator.data_discrete[180] = []
+        self.assertIsNone(entity.is_on)
+        self.assertFalse(entity.available)
 
     async def test_counter_does_not_count_connection_recovery_as_a_start(self):
         definition = next(

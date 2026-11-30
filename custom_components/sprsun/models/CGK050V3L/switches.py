@@ -44,7 +44,7 @@ ENTITIES = [
         },
     },
     {
-        "name": "Afrimning funktion",
+        "name": "Afrim. funktion",
         "address": 36,
         "command_on": 1,
         "command_off": 0,
@@ -56,6 +56,22 @@ ENTITIES = [
             "state_on": True,
             "state_off": False,
         },
+    },
+    {
+        "name": "Afrim. trykkompensation",
+        "address": 37,
+        "command_on": 1,
+        "command_off": 0,
+        "write_type": "coil",
+        "verify": {
+            "address": 37,
+            "delay": 0,
+            "input_type": "discrete",
+            "state_on": True,
+            "state_off": False,
+        },
+        "icon_on": "mdi:gauge",
+        "icon_off": "mdi:gauge",
     },
     {
         "name": "Tidsfunktion Ugeplan",

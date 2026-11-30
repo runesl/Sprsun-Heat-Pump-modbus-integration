@@ -10,7 +10,7 @@ ALARM_MAP = {
     16: ("AL003", "Fejl: returtemperaturføler"),
     17: ("AL004", "Fejl: fremløbstemperaturføler"),
     18: ("AL005", "Fejl: udetemperaturføler"),
-    19: ("AL006", "Høj kondensatortemperatur"),
+    19: ("AL006", "Fejl/offline: kondensatorspoletemperaturføler"),
     20: ("AL007", "Fejl: vandflowføler"),
     21: ("AL008", "Faseføleralarm"),
     22: ("AL009", "Advarsel: driftstimer enhed"),
@@ -45,15 +45,15 @@ ALARM_MAP = {
     51: ("AL039", "BLDC: startfejl"),
     52: ("AL040", "BLDC: lav trykforskel"),
     53: ("AL041", "BLDC: høj kølemiddeltemperatur"),
-    54: ("AL042", "Ramke: for høj kompressorydelse"),
-    55: ("AL043", "Ramke: for højt kompressionstryk"),
-    56: ("AL044", "Ramke: for høj strøm"),
-    57: ("AL045", "Ramke: for højt sugetryk"),
-    58: ("AL046", "Ramke: for lav kompressorydelse"),
-    59: ("AL047", "Ramke: for lav trykforskel"),
-    60: ("AL048", "Ramke: for lavt kompressionstryk"),
-    61: ("AL049", "Ramke: for lavt sugetryk"),
-    62: ("AL050", "Ramke: for høj kompressionstemperatur"),
+    54: ("AL042", "Højt kompressionsforhold (kompressor)"),
+    55: ("AL043", "Højt kompressionstryk (kompressor)"),
+    56: ("AL044", "Høj strøm (kompressor)"),
+    57: ("AL045", "Højt sugetryk (kompressor)"),
+    58: ("AL046", "Lavt kompressionsforhold (kompressor)"),
+    59: ("AL047", "Lav trykforskel (kompressor)"),
+    60: ("AL048", "Lavt kompressionstryk (kompressor)"),
+    61: ("AL049", "Lavt sugetryk (kompressor)"),
+    62: ("AL050", "Høj kompressionstemperatur (kompressor)"),
     63: ("AL051", "Power+: for høj strøm"),
     64: ("AL052", "Power+: motoroverbelastning"),
     65: ("AL053", "Power+: DC‑bus for højt spænding"),
@@ -122,14 +122,14 @@ ALARM_MAP = {
     128: ("AL116", "EEV: LOP"),
     129: ("AL117", "EEV: MOP"),
     130: ("AL118", "EEV: høj kondensatortemperatur"),
-    131: ("AL119", "EEV: lav kondensatortemperatur"),
+    131: ("AL119", "EEV: lav sugegastemperatur"),
     132: ("AL120", "EEV: motorfejl"),
-    133: ("AL121", "EEV: autoregulering"),
-    134: ("AL122", "EEV: sikkerhedsstop"),
+    133: ("AL121", "EEV: fejl i autoregulering"),
+    134: ("AL122", "EEV: nødlukning"),
     135: ("AL123", "EEV: temperaturforskel"),
     136: ("AL124", "EEV: trykforskel"),
-    137: ("AL125", "EEV: parameterområde"),
-    138: ("AL126", "EEV: serviceposition"),
+    137: ("AL125", "EEV: parameter uden for område"),
+    138: ("AL126", "EEV: fejl i serviceposition"),
     139: ("AL127", "EEV: ventil‑ID fejl"),
     140: ("AL128", "Lavt tryk"),
     141: ("AL129", "Højt tryk"),
@@ -144,15 +144,15 @@ ALARM_MAP = {
     150: ("AL138", "Høj temperaturalarm"),
     151: ("AL139", "Lav temperaturalarm"),
     152: ("AL140", "Temperaturforskel alarm"),
-    153: ("AL141", "EVI: parameterområde"),
+    153: ("AL141", "EVI: parameter uden for område"),
     154: ("AL142", "EVI: lav overhedning"),
     155: ("AL143", "EVI: LOP"),
     156: ("AL144", "EVI: MOP"),
     157: ("AL145", "EVI: høj kondensatortemperatur"),
-    158: ("AL146", "EVI: lavt sugetryk"),
+    158: ("AL146", "EVI: lav sugegastemperatur"),
     159: ("AL147", "EVI: motorfejl"),
-    160: ("AL148", "EVI: autoregulering"),
-    161: ("AL149", "EVI: sikkerhedsstop"),
+    160: ("AL148", "EVI: fejl i autoregulering"),
+    161: ("AL149", "EVI: nødlukning"),
     162: ("AL150", "EVI: servicepositionsfejl"),
     163: ("AL151", "EVI: ventil‑ID fejl"),
     164: ("AL152", "Strømforsyningsfejl"),
@@ -169,6 +169,28 @@ ALARM_MAP = {
     175: ("AL172", "Slave 7 frakoblet"),
     176: ("AL173", "Slave 8 frakoblet"),
     177: ("AL174", "Slave 9 frakoblet"),
+}
+
+ALARM_DESCRIPTIONS = {
+    "AL015": "Ventil A: Lavt fordampningstryk (LOP).",
+    "AL016": "Ventil B: Lavt fordampningstryk (LOP).",
+    "AL017": "Ventil A: Højt fordampningstryk (MOP).",
+    "AL018": "Ventil B: Højt fordampningstryk (MOP).",
+    "AL042": "Kompressionsforholdet er for højt for kompressorens driftsområde.",
+    "AL043": "Kompressionstrykket er for højt for kompressorens driftsområde.",
+    "AL044": "Strømmen er for høj for kompressorens driftsområde.",
+    "AL045": "Sugetrykket er for højt for kompressorens driftsområde.",
+    "AL046": "Kompressionsforholdet er for lavt for kompressorens driftsområde.",
+    "AL047": "Trykforskellen er for lav for kompressorens driftsområde.",
+    "AL048": "Kompressionstrykket er for lavt for kompressorens driftsområde.",
+    "AL049": "Sugetrykket er for lavt for kompressorens driftsområde.",
+    "AL050": "Kompressionstemperaturen er for høj for kompressorens driftsområde.",
+    "AL116": "EEV: Lavt fordampningstryk (LOP).",
+    "AL117": (
+        "EEV: Højt fordampningstryk (MOP); ventilen kan begrænse kølemiddeltilførslen."
+    ),
+    "AL143": "EVI: Lavt fordampningstryk (LOP).",
+    "AL144": "EVI: Højt fordampningstryk (MOP).",
 }
 
 
@@ -236,7 +258,7 @@ class SprsunActiveAlarmsSensor(SensorEntity):
 
         return {
             "beskrivelser": {
-                code: desc
+                code: ALARM_DESCRIPTIONS.get(code, desc)
                 for code, desc in (
                     alarm.split(" – ", 1) for alarm in alarms
                 )

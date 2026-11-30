@@ -301,6 +301,16 @@ class DhwCompressorTests(unittest.IsolatedAsyncioTestCase):
                 {address: data[address] for address in dhw.REGISTERS}, expected
             )
 
+    async def test_polling_cycle_reads_extended_defrost_registers(self):
+        coordinator = self.make_coordinator(1)
+        data = await coordinator._async_update_data()
+        self.assertIn(485, data)
+        self.assertIn(480, data)
+        self.assertIn(
+            (480, 20),
+            [call.args for call in self.client.read_holding_registers.call_args_list],
+        )
+
     async def test_discrete_input_failure_does_not_prevent_work_mode_restore(self):
         for failed_address in (0, 120):
             await self.update(True)
